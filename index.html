@@ -1,0 +1,453 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dear Paola | 18 Chapters of You</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+  --cream:#fff9e9;
+  --yellow:#f8d66d;
+  --gold:#d7a92d;
+  --ink:#493b36;
+  --pink:#f5c9c4;
+  --night:#171c3d;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+button { font:inherit; cursor:pointer; }
+.page {
+  min-height:100svh;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:75px 20px;
+  overflow:hidden;
+}
+h1,h2 { font-family:'Playfair Display',serif; }
+.script { font-family:'Caveat',cursive; }
+.eyebrow {
+  letter-spacing:4px;
+  text-transform:uppercase;
+  font-size:10px;
+  font-weight:700;
+  color:#a9822e;
+}
+h1 { font-size:clamp(42px,9vw,83px); line-height:1.04; margin:12px 0; }
+h2 { font-size:clamp(30px,6vw,49px); margin:8px 0 18px; }
+p { line-height:1.85; }
+.btn {
+  border:0;
+  border-radius:40px;
+  padding:15px 25px;
+  background:#e8bd52;
+  color:#493b36;
+  font-weight:700;
+  box-shadow:0 8px 22px #a77d292e;
+  transition:.25s;
+}
+.btn:hover { transform:translateY(-3px); box-shadow:0 12px 28px #a77d2940; }
+.btn:active { transform:scale(.96); }
+.secondary { background:#fff8e8; border:1px solid #e8d6a8; }
+.nav {
+  position:fixed;
+  z-index:20;
+  top:14px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  gap:6px;
+  padding:7px;
+  border:1px solid #ffffff80;
+  background:#fff9e9dc;
+  backdrop-filter:blur(12px);
+  border-radius:40px;
+}
+.nav button {
+  border:0;
+  border-radius:30px;
+  padding:9px 13px;
+  background:transparent;
+  color:#65564b;
+  font-size:11px;
+}
+.nav button.active { background:#f5df9e; }
+#cover {
+  color:#fff5d9;
+  background:
+    radial-gradient(ellipse at 50% 100%,#6b6690 0%,transparent 45%),
+    linear-gradient(155deg,#151b3d,#34365f 58%,#766d91);
+  text-align:center;
+}
+#cover .eyebrow { color:#f8dc8c; }
+#cover h1 { color:#fff5dc; text-shadow:0 4px 30px #f9d87840; }
+#cover .script { font-size:29px; color:#f8d98a; }
+.sky {
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+}
+.moon {
+  position:absolute;
+  top:12%;
+  right:13%;
+  width:95px;
+  height:95px;
+  border-radius:50%;
+  background:#fff0b8;
+  box-shadow:0 0 25px #ffe7a0,0 0 75px #ffe7a055;
+  animation:moonGlow 4s ease-in-out infinite alternate;
+}
+.moon:after {
+  content:'';
+  position:absolute;
+  top:-8px;
+  left:25px;
+  width:90px;
+  height:90px;
+  background:#222447;
+  border-radius:50%;
+}
+@keyframes moonGlow { to { box-shadow:0 0 45px #ffe7a0,0 0 100px #ffe7a080; } }
+.star {
+  position:absolute;
+  color:#fff2b8;
+  animation:twinkle 2s ease-in-out infinite alternate;
+}
+@keyframes twinkle { from { opacity:.25; transform:scale(.7); } to { opacity:1; transform:scale(1.25); } }
+.cloud {
+  position:absolute;
+  font-size:65px;
+  opacity:.15;
+  animation:drift 25s linear infinite;
+}
+@keyframes drift { from { transform:translateX(-180px); } to { transform:translateX(110vw); } }
+.cover-content { z-index:2; width:min(650px,100%); }
+.characters {
+  display:flex;
+  justify-content:center;
+  align-items:end;
+  gap:15px;
+  margin:25px 0 30px;
+}
+.character {
+  font-size:clamp(65px,13vw,105px);
+  filter:drop-shadow(0 8px 9px #0003);
+  animation:bob 3s ease-in-out infinite;
+}
+.character:nth-child(2) { animation-delay:.7s; }
+.character:nth-child(3) { font-size:clamp(42px,9vw,68px); animation-delay:1.2s; }
+@keyframes bob { 50% { transform:translateY(-13px) rotate(3deg); } }
+.hint { font-size:11px; opacity:.7; margin-top:18px; }
+#birthday { background:linear-gradient(160deg,#fff9e9,#fff0c8); }
+.content { width:min(850px,100%); text-align:center; z-index:2; }
+.photo-frame {
+  width:min(320px,85%);
+  margin:25px auto;
+  padding:12px 12px 45px;
+  background:white;
+  transform:rotate(-2deg);
+  box-shadow:0 15px 40px #755b2630;
+}
+.photo-frame img {
+  display:block;
+  width:100%;
+  aspect-ratio:4/5;
+  object-fit:cover;
+  background:#f4e5b7;
+}
+.photo-caption { font-family:'Caveat',cursive; font-size:24px; margin-top:10px; }
+.message-card {
+  max-width:650px;
+  margin:25px auto;
+  padding:28px;
+  border:1px solid #ead9a8;
+  border-radius:15px;
+  background:#fffdf5;
+  box-shadow:0 12px 30px #96752b12;
+  cursor:pointer;
+  transition:.3s;
+}
+.message-card:hover { transform:translateY(-5px); }
+.message-card p { white-space:pre-line; }
+.click-hint { font-size:11px; color:#a17e36; letter-spacing:1px; }
+#secret {
+  color:#fff6dc;
+  text-align:center;
+  background:
+    radial-gradient(ellipse at 50% 110%,#6b6591,transparent 50%),
+    linear-gradient(150deg,#161b3b,#34345c);
+}
+#secret h2 { color:#fff0c6; }
+#secret .eyebrow { color:#f4d98e; }
+.secret-card {
+  max-width:610px;
+  margin:25px auto;
+  padding:28px;
+  border-radius:18px;
+  border:1px solid #fff0c650;
+  background:#ffffff0d;
+  backdrop-filter:blur(8px);
+}
+.secret-text {
+  display:none;
+  text-align:left;
+  animation:reveal .8s ease both;
+}
+.secret-text.show { display:block; }
+@keyframes reveal { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+#secret .btn { margin:8px; }
+.footer { font-size:11px; opacity:.65; margin-top:45px; }
+.sunflower {
+  position:absolute;
+  font-size:45px;
+  animation:flowerFloat 5s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes flowerFloat { 50% { transform:translateY(-18px) rotate(10deg); } }
+.flash {
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:white;
+  opacity:0;
+  pointer-events:none;
+}
+.flash.go { animation:flash .85s ease-out; }
+@keyframes flash {
+  0% { opacity:0; }
+  12% { opacity:1; }
+  28% { opacity:.75; }
+  100% { opacity:0; }
+}
+.burst {
+  position:fixed;
+  z-index:101;
+  pointer-events:none;
+  animation:burst 1.5s ease-out forwards;
+  font-size:24px;
+}
+@keyframes burst {
+  0% { opacity:1; transform:translate(0,0) scale(.4); }
+  100% { opacity:0; transform:translate(var(--x),var(--y)) scale(1.6) rotate(180deg); }
+}
+.music {
+  position:fixed;
+  right:15px;
+  bottom:15px;
+  z-index:30;
+  border:1px solid #e8d6a8;
+  background:#fff9e9e8;
+  color:#554537;
+  border-radius:30px;
+  padding:11px 15px;
+  font-size:12px;
+}
+.hidden { display:none!important; }
+@media(max-width:520px) {
+  .nav { width:calc(100% - 20px); justify-content:center; }
+  .nav button { padding:9px 10px; font-size:10px; }
+  .page { padding:85px 17px 65px; }
+  .message-card { padding:20px; }
+  .moon { width:65px; height:65px; }
+  .moon:after { width:62px; height:62px; left:19px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after { animation-duration:.01ms!important; animation-iteration-count:1!important; scroll-behavior:auto!important; }
+}
+</style>
+</head>
+<body>
+
+<div class="flash" id="flash"></div>
+
+<nav class="nav">
+  <button class="active" onclick="go('cover',this)">01 · Home</button>
+  <button onclick="go('birthday',this)">02 · Letter</button>
+  <button onclick="go('secret',this)">03 · Secret</button>
+</nav>
+
+<section class="page" id="cover">
+  <div class="sky" id="sky"></div>
+  <div class="moon"></div>
+  <div class="cloud" style="top:22%;animation-duration:32s">☁</div>
+  <div class="cloud" style="top:72%;animation-duration:39s;animation-delay:-15s">☁</div>
+  <div class="cover-content">
+    <div class="eyebrow">A little universe made for you</div>
+    <div class="script">December's sweetest little surprise</div>
+    <h1>Dear Paola,<br>18 Chapters of You</h1>
+    <p>Some people make the world feel a little more beautiful.<br>This little corner of the universe is for you.</p>
+    <div class="characters">
+      <div class="character" title="The boy">🧑🏻</div>
+      <div class="character" title="The girl">👩🏻</div>
+      <div class="character" title="Your dog">🐶</div>
+    </div>
+    <button class="btn" onclick="magic();go('birthday')">Open your little universe ✨</button>
+    <div class="hint">Made with a little sunshine and a lot of thought.</div>
+  </div>
+</section>
+
+<section class="page" id="birthday">
+  <div class="sunflower" style="top:12%;left:5%">🌻</div>
+  <div class="sunflower" style="bottom:10%;right:6%;animation-delay:1s">🌻</div>
+  <div class="content">
+    <div class="eyebrow">Chapter eighteen · A day worth celebrating</div>
+    <h2>Happy 18th Birthday, Paola!</h2>
+    <div class="script" style="font-size:27px;color:#b38a35">A little sunshine, just for you.</div>
+
+    <div class="photo-frame">
+      <!-- Replace this image URL with your own direct photo URL -->
+      <img src="https://user85907.na.imgto.link/public/20261226/6ac094fbf4c51014d1e44f3d-happy.avif" alt="Paola's birthday photo">
+      <div class="photo-caption">A moment worth keeping ♡</div>
+    </div>
+
+    <div class="message-card" onclick="magic()">
+      <div class="eyebrow">A letter from Mark</div>
+      <h2 style="font-size:29px">For the birthday girl</h2>
+      <p>
+Happy 18th Birthday, Pao!
+
+You know how much I care about you, and I hope this new chapter of your life brings you countless reasons to smile.
+
+May you find courage in every new beginning, peace in every uncertain moment, and happiness in the little things that make life beautiful.
+
+I hope you never forget how special you are and how much goodness you deserve. Keep dreaming, keep growing, and keep being the person you are.
+
+This little website is just a small way of making your day a little more memorable. I hope it makes you smile.
+
+Enjoy your special day, Paola. You deserve all the beautiful things life has to offer.
+
+          With warm wishes,
+          Mark Gil
+      </p>
+      <div class="click-hint">✦ TAP THIS LETTER FOR A LITTLE MAGIC ✦</div>
+    </div>
+    <button class="btn" onclick="magic()">Make a wish ✨</button>
+    <button class="btn secondary" onclick="go('secret')">One last little surprise →</button>
+  </div>
+</section>
+
+<section class="page" id="secret">
+  <div class="sky" id="sky2"></div>
+  <div class="moon"></div>
+  <div class="content">
+    <div class="eyebrow">The final chapter · Something from the heart</div>
+    <h2>One Last Secret</h2>
+    <div class="script" style="font-size:28px;color:#f3d88e">A little something I wanted to tell you...</div>
+    <div class="secret-card">
+      <div id="secretPrompt">
+        <p>Some words are easier to write than to say.</p>
+        <button class="btn" onclick="revealSecret()">Open my little secret ✨</button>
+      </div>
+      <div class="secret-text" id="secretText">
+        <h2 style="font-size:30px;text-align:center">Dear Paola,</h2>
+        <p>
+There's something I've wanted to tell you, and I thought your birthday would be a meaningful moment to finally put it into words.
+
+I like you, Paola. I admire the person you are, and I genuinely appreciate the happiness your presence brings.
+
+I'm not saying this because I expect anything in return, nor do I want to make you feel pressured. I simply wanted to be honest about what I feel.
+
+Whatever your response may be, I respect it. Your happiness and comfort matter, and I hope this never changes the kindness between us.
+
+Thank you for being someone worth appreciating. And once again, happy 18th birthday.
+
+        </p>
+        <p class="script" style="font-size:28px;text-align:right;color:#f4d88c">Sincerely,<br>Mark Gil S. Tañerla</p>
+      </div>
+    </div>
+    <button class="btn secondary" onclick="go('cover')">↶ Back to the beginning</button>
+    <div class="footer">A little website. A sincere message. A memory to keep. ♡</div>
+  </div>
+</section>
+
+<button class="music" id="musicBtn" onclick="toggleMusic()">♫ Music: Off</button>
+<audio id="music" loop preload="none">
+  <!-- Add your own MP3 file and replace this source with its filename -->
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const sky = document.getElementById('sky');
+const sky2 = document.getElementById('sky2');
+
+function makeStars(container,count) {
+  for(let i=0;i<count;i++) {
+    const s=document.createElement('span');
+    s.className='star';
+    s.textContent=Math.random()>.5?'✦':'·';
+    s.style.left=Math.random()*100+'%';
+    s.style.top=Math.random()*100+'%';
+    s.style.fontSize=(8+Math.random()*17)+'px';
+    s.style.animationDelay=Math.random()*3+'s';
+    s.style.animationDuration=(1.5+Math.random()*3)+'s';
+    container.appendChild(s);
+  }
+}
+makeStars(sky,65);
+makeStars(sky2,45);
+
+function go(id,button) {
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  if(button) button.classList.add('active');
+  else {
+    const index={cover:0,birthday:1,secret:2}[id];
+    document.querySelectorAll('.nav button')[index].classList.add('active');
+  }
+}
+function magic() {
+  const flash=document.getElementById('flash');
+  flash.classList.remove('go');
+  void flash.offsetWidth;
+  flash.classList.add('go');
+
+  const symbols=['✦','✨','⭐','💛','🌟','♡'];
+  for(let i=0;i<30;i++) {
+    const b=document.createElement('span');
+    b.className='burst';
+    b.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    b.style.left=(45+Math.random()*10)+'vw';
+    b.style.top=(40+Math.random()*20)+'vh';
+    b.style.setProperty('--x',(Math.random()*500-250)+'px');
+    b.style.setProperty('--y',(Math.random()*500-250)+'px');
+    document.body.appendChild(b);
+    setTimeout(()=>b.remove(),1600);
+  }
+}
+function revealSecret() {
+  magic();
+  document.getElementById('secretPrompt').classList.add('hidden');
+  document.getElementById('secretText').classList.add('show');
+}
+let musicOn=false;
+function toggleMusic() {
+  const audio=document.getElementById('music');
+  const btn=document.getElementById('musicBtn');
+  if(!musicOn) {
+    audio.play().then(()=>{
+      musicOn=true;
+      btn.textContent='♫ Music: On';
+    }).catch(()=>alert('Please upload music.mp3 to your repository first.'));
+  } else {
+    audio.pause();
+    musicOn=false;
+    btn.textContent='♫ Music: Off';
+  }
+}
+</script>
+</body>
+</html>
